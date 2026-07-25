@@ -30,6 +30,7 @@ def create_app(config: dict = None) -> Flask:
 
 if __name__ == '__main__':
     create_app().run(host='0.0.0.0', port=5000)
+
 from flask import send_file, abort
 import os
 
@@ -39,4 +40,3 @@ import os
         if os.path.exists(path):
             return send_file(path, mimetype='application/json')
         abort(404)
-
