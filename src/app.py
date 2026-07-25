@@ -1,4 +1,5 @@
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, send_file, abort
+import os
 
 
 def create_app(config: dict = None) -> Flask:
@@ -25,18 +26,15 @@ def create_app(config: dict = None) -> Flask:
             return jsonify({"error": "invalid parameters"}), 400
         return jsonify({"result": a_val + b_val})
 
-    return app
-
-
-if __name__ == '__main__':
-    create_app().run(host='0.0.0.0', port=5000)
-
-from flask import send_file, abort
-import os
-
     @app.route('/openapi')
     def openapi():
         path = os.path.join(os.getcwd(), 'docs', 'openapi.json')
         if os.path.exists(path):
             return send_file(path, mimetype='application/json')
         abort(404)
+
+    return app
+
+
+if __name__ == '__main__':
+    create_app().run(host='0.0.0.0', port=5000)
