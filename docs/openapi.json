@@ -1,0 +1,12 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Minimal Flask App",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/": {"get": {"responses": {"200": {"description": "OK"}}}},
+    "/health": {"get": {"responses": {"200": {"description": "OK"}}}},
+    "/add": {"get": {"parameters": [{"name":"a","in":"query","schema":{"type":"number"}},{"name":"b","in":"query","schema":{"type":"number"}}],"responses": {"200": {"description": "Sum"}, "400": {"description": "Invalid parameters"}}}}
+  }
+}

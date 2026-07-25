@@ -52,3 +52,4 @@ CI runs tests on Python 3.8, 3.10 and 3.12.
 
 ## License
 This project is licensed under the MIT License. See LICENSE.
+\nOpenAPI: /openapi (docs/openapi.json)
