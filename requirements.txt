@@ -1,1 +1,2 @@
 # Add runtime dependencies here
+pytest-cov>=4.0
